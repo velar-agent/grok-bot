@@ -35,12 +35,14 @@
 
 ### 변경 이력
 
-날짜는 모두 2026-11-25, 시각은 Asia/Seoul이다.
+시각은 모두 Asia/Seoul이다.
 
-- 13:26: `/workspace/JOB_DESCRIPTIONS.md`로 처음 만들었다. 각 봇의 직무를 프로필과 관련 스킬, 당시 팀원 목록을 근거로 정리했다.
-- 13:46: 파일 이름을 `BOT_OPERATIONS_MANUAL.md`로 바꿨다.
-- 14:00: 공개 저장소 velar-agent/grok-bot을 만들고, 매뉴얼을 그 저장소로 옮겼다.
-- 17:17: 첫 커밋 작성자를 velar-agent로 고치고, 대표님 승인 아래 force-push했다(cec4949에서 78045e8).
+- 2026-11-25 13:26: `/workspace/JOB_DESCRIPTIONS.md`로 처음 만들었다. 각 봇의 직무를 프로필과 관련 스킬, 당시 팀원 목록을 근거로 정리했다.
+- 2026-11-25 13:46: 파일 이름을 `BOT_OPERATIONS_MANUAL.md`로 바꿨다.
+- 2026-11-25 14:00: 공개 저장소 velar-agent/grok-bot을 만들고, 매뉴얼을 그 저장소로 옮겼다.
+- 2026-11-25 17:17: 첫 커밋 작성자를 velar-agent로 고치고, 대표님 승인 아래 force-push했다(cec4949에서 78045e8).
+- 2026-11-25 17:26: 운영 규칙과 설정 섹션을 추가했다(2d644bd).
+- 2026-12-02 22:21: 대표님 지시로 공용 스킬 create-ticketing-billing-bot을 삭제하고 관련 비고를 고쳤다.
 
 ### 사용자 정보
 
@@ -183,4 +185,4 @@
 - bot-mail-via-ssh 스킬의 주소 대응 목록은 Bot Manager Aaron을 이전 아이디 `5e9b9b16-fa23-43c4-a9d4-0731ded2de76`로 적고 있고, Risk & Audit Department Eleanor를 'Risk Supervisor'로 적고 있다. 목록에는 현재 프로필 디렉터리와 Eleanor의 2026-11-25 13:10(Asia/Seoul) 팀원 목록에 없는 봇도 남아 있다. 예: Hydrogen Bot(`395621b4-539f-44c0-b3f9-5bea54ce42b0`), Canada Hydrogen Grey And Green Gap And Incentives To Motivate Ammonia Pr(`5e74d19d-e76f-4761-b803-10cac344fea4`), Risk Bot, 티켓팅 데이터 담당, 티켓팅 오퍼레이팅 담당, 토큰사용량 시스템 담당, 티켓팅 수금 담당, fable 테스트 담당, 브라우저 테스트 담당, fable 대응 담당. 이 문서의 본문 섹션에는 넣지 않았다.
 - `/home/box/agent-data/agents/` 아래에는 Hydrogen Bot과 Canada Hydrogen 항목에 해당하는 디렉터리(`395621b4-539f-44c0-b3f9-5bea54ce42b0`, `5e74d19d-e76f-4761-b803-10cac344fea4`)가 있으나 profile.json은 없고, 두 아이디는 deleted-agents.json에도 없다. 현재 팀원 목록에도 없어 본문 섹션에는 넣지 않았다.
 - 관련 이전 자료로 `/workspace/active-bots-2026-11-22.txt`가 있으나, 기준일이 2026-11-22이고 Bot Manager Aaron 아이디와 일부 티켓팅 봇 아이디가 현재와 달라 이 문서를 그 파일 위에 이어서 쓰지는 않았다.
-- create-ticketing-billing-bot 스킬은 '티켓팅 수금 담당' 봇을 만드는 절차를 정하지만, 이 문서 작성 시점의 현재 프로필과 팀원 목록에는 해당 봇이 없다.
+- create-ticketing-billing-bot 스킬은 2026-12-02 22:21(Asia/Seoul)에 대표님 지시로 삭제했다.
