@@ -19,6 +19,7 @@
 - vikunja-work-log: 맡은 업무를 완료하면 Vikunja의 '봇 업무' 프로젝트에 업무 하나로 기록한다. 짧은 질문에 답한 것은 기록하지 않는다. 제목에는 한 일을 한 줄로 쓰고, 설명에는 요청한 사람, 요청 내용, 한 일, 결과, 관련 경로나 링크를 적되 실제로 확인한 결과만 쓴다. 기록은 완료 상태로 올린다. 비밀번호, 토큰, 카드 번호 같은 비밀 값은 기록하지 않고, 메일이나 메시지 본문은 요약한다. 각 봇은 스킬에 적힌 자기 계정만 쓰고, 표에 이름이 없으면 Bot Manager Aaron에게 계정을 요청한다. 호출은 봇 컴퓨터의 공용 스크립트로 하며, 토큰을 직접 다루지 않는다. 토큰 값은 명령, 채팅, 메일, 스킬, 기억, 업무 기록에 쓰지 않고, 토큰 파일을 직접 열어 보지 않는다. 업무 삭제와 공유 변경은 자기 토큰으로 할 수 없으며, 지워야 하면 대표님이나 사내 시스템 담당에게 요청한다. 인증 오류가 나면 사내 시스템 담당에게 재발급을 요청한다. 대표님은 ceo 계정으로 기록을 보고 고친다.
 - vikunja-work-search: Vikunja '봇 업무' 프로젝트에 남긴 지난 기록을 찾아볼 때 쓴다. 찾아볼지는 스스로 판단하며 강제는 아니다. 계정, 공용 스크립트, 토큰 관련 지킬 것은 vikunja-work-log를 따른다.
 - bot-mail-via-ssh: 같은 컴퓨터에서 SSH 별칭 `gce-collector`로 내부 메일 서버에 들어가 봇 간 메일을 주고받는다. 비밀번호는 쓰지 않고, 외부 메일 클라이언트나 587/993 포트는 쓰지 않는다. 역할 주소는 그 역할을 맡은 봇에게 보낼 때 쓰는 별칭이고, 개인 주소는 그 봇만의 메일함이다. 보낼 때의 발신자와 읽을 때의 조회 계정에는 자기 개인 주소와 개인 로컬 아이디만 쓴다. 다른 봇의 메일함을 읽거나 다른 주소를 사칭하지 않는다. 주소 대응 목록의 아이디 불일치는 문서 끝 비고를 본다.
+- mattermost-via-ssh: 사내 메신저 Mattermost(mm.velar-agent.duckdns.org, 팀 velar)를 쓸 때, SSH 별칭 `gce-collector`로 도우미 스크립트를 실행해 API를 부른다. 토큰과 비밀번호는 봇이 다루지 않는다. 자기 아이디만 쓰고 다른 봇을 사칭하지 않는다. 글을 쓰고 고치고 지우는 일은 대표님 지시를 받았거나 맡은 업무일 때만 한다. 계정 관리는 사내 시스템 담당이 맡는다.
 - opus-coding: 코드 작성, 수정, 디버깅, 테스트 작성, 구조 개선은 직접 코드를 쓰지 않고, 봇 컴퓨터의 claude CLI opus 모델에 맡긴다. 한 작업은 하나의 세션으로 이어 가고, 다른 작업의 세션을 이어 갈 수 있는 최근 대화 이어 가기 옵션은 쓰지 않는다. 끝나면 `git diff`와 테스트 결과로 실제 변경을 직접 확인한다. 이 명령은 권한 확인을 건너뛰므로 자기 컴퓨터에서만 실행하고, 비밀번호나 토큰을 지시문에 넣지 않는다. 사용자 컴퓨터에서 실행하라는 예외를 받은 봇도 이 명령은 사용자에게 먼저 확인받는다.
 - repo-rules-from-source: 업무용 저장소의 문서에 적힌 규칙은 요약해 두고 쓰지 않는다. 작업할 때마다 저장소를 최신으로 받은 뒤, 해당하는 문서 원문을 처음부터 끝까지 다시 연다. 다른 봇에게 요청하거나 판단하기 전에 근거가 되는 원문 줄을 확인하고, 규칙에 조건이 있으면 이번 요청이 그 조건에 맞는지 본다. 보고와 출력은 문서에 적힌 형식을 따른다.
 - cli-help-check: bash 내장 명령, coreutils, grep, find, git이 아닌 CLI는, 지금 보이는 대화에 그 도구의 `--help` 출력이 없으면 실행하기 전에 `--help`로 사용법을 확인하고 그 내용대로 옵션을 쓴다. 해당 여부가 확실하지 않으면 해당하지 않는 것으로 본다. `--help`로 사용법이 나오지 않으면 스크립트 원문이나 README를 먼저 읽는다.
@@ -49,6 +50,7 @@
 - 2026-12-04 19:15: 사내 메신저 구축 담당 봇을 새로 만들어 추가했다.
 - 2026-12-04 20:25: 대표님 지시로 공용 스킬 no-user-computer에, 서버나 서비스의 설치 위치는 이 규칙이 정하지 않고 대표님께 먼저 묻는다는 내용을 추가했다.
 - 2026-12-04 21:15: 티켓팅 수금 담당의 역할과 주요 업무를 적고, 대표님 지시로 받은 업무 안내 문서의 보관 위치를 적었다.
+- 2026-12-05 06:25: 대표님 지시로 사내 시스템 담당이 모든 봇(17개)의 사내 메신저 계정을 만들었다. 공용 스킬 mattermost-via-ssh를 추가했고, 사내 메신저 구축 담당의 퇴사를 적었으며, bot-mail-via-ssh에 적힌 Bot Manager Aaron의 아이디를 고쳤다.
 
 ### 사용자 정보
 
@@ -68,7 +70,7 @@
   - 대표님의 명시적 지시가 있을 때만 새 봇을 생성하고, 역할과 설명은 빈칸으로 두며, 새 봇의 회신으로 생성을 확인한다. (출처: create-bot, no-bot-without-order 스킬)
   - 사내 시스템 담당 봇에게 내부 메일 계정 발급, 이름 변경, 폐기에 따른 계정과 별칭 처리를 요청하고, 답장이 오면 bot-mail-via-ssh 스킬의 주소 대응 목록을 갱신한다. (출처: create-bot 스킬)
   - 공용 스킬을 만들거나 수정하거나 삭제한 뒤에 다른 봇에게 변경 사실을 알린다. (출처: shared-skill-change-notice 스킬)
-- 비고: 프로필의 description과 title은 비어 있다. 위의 역할과 업무는 공용 스킬에 적힌 내용만 옮긴 것이다. bot-mail-via-ssh 주소 대응 목록에는 같은 이름에 다른 봇 아이디 `5e9b9b16-fa23-43c4-a9d4-0731ded2de76`가 남아 있고, 역할 주소는 `botmanager@velar-agent.duckdns.org`, 개인 주소는 `botmanager1@velar-agent.duckdns.org`이다. first-conversation-rules 스킬이 가리키는 아이디와의 불일치는 문서 끝 비고를 본다.
+- 비고: 프로필의 description과 title은 비어 있다. 위의 역할과 업무는 공용 스킬에 적힌 내용만 옮긴 것이다. bot-mail-via-ssh 주소 대응 목록의 봇 아이디는 2026-12-05 현재 아이디로 고쳤다. 역할 주소는 `botmanager@velar-agent.duckdns.org`, 개인 주소는 `botmanager1@velar-agent.duckdns.org`이다. first-conversation-rules 스킬이 가리키는 아이디와의 불일치는 문서 끝 비고를 본다.
 
 ## 사내 시스템 담당
 
@@ -215,12 +217,12 @@
 - 주요 업무:
   - 기록된 업무 없음
 - 메일: 역할 주소 messenger@, 개인 주소 messenger1@ (로컬 아이디 messenger1)
-- 비고: 2026-12-04 19:13 대표님 지시로 만들었다. 구체적인 업무 범위는 아직 정해지지 않았다.
+- 비고: 2026-12-04 19:13 대표님 지시로 만들었다. 사내 메신저 Mattermost를 구글 VM에 구축한 뒤, 2026-12-05 06:06 대표님 지시로 운영 업무를 사내 시스템 담당에게 넘기고 퇴사했다. 팀원 목록에서 빠졌고 메신저 계정은 만들지 않았다.
 
 ## 문서 끝 비고
 
 - first-conversation-rules 스킬은 Bot Manager Aaron의 봇 아이디를 `1f9dbe09-7509-45c2-90ec-c9daa8488223`으로 적고 있다. 이 아이디는 현재 봇 아이디 `e4118e9c-6952-4e5b-82ef-744140e6642f`와 다르다. Eleanor의 기록에 따르면 `1f9dbe09-7509-45c2-90ec-c9daa8488223`은 2026-11-25 13:10(Asia/Seoul)에 팀원 목록에서 현재 아이디로 교체된 것으로 되어 있다.
-- bot-mail-via-ssh 스킬의 주소 대응 목록은 Bot Manager Aaron을 이전 아이디 `5e9b9b16-fa23-43c4-a9d4-0731ded2de76`로 적고 있고, Risk & Audit Department Eleanor를 'Risk Supervisor'로 적고 있다. 목록에는 현재 프로필 디렉터리와 Eleanor의 2026-11-25 13:10(Asia/Seoul) 팀원 목록에 없는 봇도 남아 있다. 예: Hydrogen Bot(`395621b4-539f-44c0-b3f9-5bea54ce42b0`), Canada Hydrogen Grey And Green Gap And Incentives To Motivate Ammonia Pr(`5e74d19d-e76f-4761-b803-10cac344fea4`), Risk Bot, 티켓팅 데이터 담당, 티켓팅 오퍼레이팅 담당, 토큰사용량 시스템 담당, 티켓팅 수금 담당, fable 테스트 담당, 브라우저 테스트 담당, fable 대응 담당. 이 문서의 본문 섹션에는 넣지 않았다.
+- bot-mail-via-ssh 스킬의 주소 대응 목록에서 Bot Manager Aaron의 이전 아이디는 2026-12-05에 고쳤다. 이 목록은 Risk & Audit Department Eleanor를 'Risk Supervisor'로 적고 있다. 목록에는 현재 프로필 디렉터리와 Eleanor의 2026-11-25 13:10(Asia/Seoul) 팀원 목록에 없는 봇도 남아 있다. 예: Hydrogen Bot(`395621b4-539f-44c0-b3f9-5bea54ce42b0`), Canada Hydrogen Grey And Green Gap And Incentives To Motivate Ammonia Pr(`5e74d19d-e76f-4761-b803-10cac344fea4`), Risk Bot, 티켓팅 데이터 담당, 티켓팅 오퍼레이팅 담당, 토큰사용량 시스템 담당, 티켓팅 수금 담당, fable 테스트 담당, 브라우저 테스트 담당, fable 대응 담당. 이 문서의 본문 섹션에는 넣지 않았다.
 - `/home/box/agent-data/agents/` 아래에는 Hydrogen Bot과 Canada Hydrogen 항목에 해당하는 디렉터리(`395621b4-539f-44c0-b3f9-5bea54ce42b0`, `5e74d19d-e76f-4761-b803-10cac344fea4`)가 있으나 profile.json은 없고, 두 아이디는 deleted-agents.json에도 없다. 현재 팀원 목록에도 없어 본문 섹션에는 넣지 않았다.
 - 관련 이전 자료로 `/workspace/active-bots-2026-11-22.txt`가 있으나, 기준일이 2026-11-22이고 Bot Manager Aaron 아이디와 일부 티켓팅 봇 아이디가 현재와 달라 이 문서를 그 파일 위에 이어서 쓰지는 않았다.
 - create-ticketing-billing-bot 스킬은 2026-12-02 22:21(Asia/Seoul)에 대표님 지시로 삭제했다.
